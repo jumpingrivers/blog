@@ -1,6 +1,6 @@
 # AI in Production advent calendar
 
-A Shiny advent calendar with a tip for taking AI apps from demo to production behind each of its 24 doors. It goes with the blog post [24 AI in production lessons, wrapped in a Shiny advent calendar](https://www.jumpingrivers.com/blog/ai-advent-calendar-shiny/).
+A Shiny advent calendar with a tip for taking AI apps from demo to production behind each of its 24 doors. It goes with the blog post [Creating a Christmas advent calendar in Shiny](https://www.jumpingrivers.com/blog/ai-advent-calendar-shiny/).
 
 | File | What it does |
 |---|---|
