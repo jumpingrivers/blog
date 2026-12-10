@@ -1,0 +1,520 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap");
+
+:root {
+  --burgundy: #490f3a;
+  --cream: #f1eade;
+  --lilac: #ccbfe0;
+  --coral: #ea687e;
+  --yellow: #ffb92e;
+  --navy: #0c293d;
+}
+
+/* A light dusting of snow */
+body {
+  background-color: var(--burgundy);
+  background-image:
+    radial-gradient(circle, rgb(241 234 222 / 0.22) 1.5px,
+      transparent 2.5px),
+    radial-gradient(circle, rgb(241 234 222 / 0.12) 1px,
+      transparent 2px);
+  background-size: 48px 48px, 29px 29px;
+  background-position: 0 0, 13px 19px;
+  color: var(--cream);
+  font-family: "Outfit", system-ui, sans-serif;
+}
+
+/* Bootstrap 3 sets the root to 10px, so use px, not rem */
+main {
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+
+.eyebrow {
+  color: var(--coral);
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-family: inherit;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+
+/* The second half of the title, in yellow like the cover */
+h1 span {
+  color: var(--yellow);
+}
+
+/* Doors on the left, the tip beside them on wide screens */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Room between the title and the calendar */
+.layout {
+  margin-top: 36px;
+}
+
+/* One starry card; six columns, some doors span two,
+   Christmas Eve spans all */
+.doors {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 116px;
+  gap: 14px;
+  padding: 18px;
+  border: 14px solid var(--cream);
+  border-radius: 10px;
+  background: url(img/stars.png) 0 0 / 140px 140px, var(--navy);
+  box-shadow: 0 18px 30px rgb(0 0 0 / 0.35);
+}
+
+.wide-slot {
+  grid-column: span 2;
+}
+
+.eve-slot {
+  grid-column: 1 / -1;
+}
+
+/* Depth for the doors to swing into */
+.doors li {
+  perspective: 900px;
+}
+
+/* The button is the hole behind the door, with a present inside:
+   its own paper, a ribbon each way and a bow.
+   ".doors .door" outranks Bootstrap's own button states */
+.doors .door,
+.doors .door:hover,
+.doors .door:focus,
+.doors .door:active {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--burgundy);
+  font-family: inherit;
+  --across: transparent calc(50% - 9px),
+    var(--ribbon) calc(50% - 9px) calc(50% + 9px),
+    transparent calc(50% + 9px);
+  background:
+    var(--bow) center / var(--bow-size, 64px) auto no-repeat,
+    linear-gradient(160deg, rgb(255 255 255 / 0.22), transparent 45%,
+      rgb(0 0 0 / 0.16)),
+    linear-gradient(90deg, var(--across)),
+    linear-gradient(0deg, var(--across)),
+    var(--print) 0 0 / 140px 140px,
+    var(--paper);
+  box-shadow: inset 0 0 16px rgb(0 0 0 / 0.45);
+  transform: none;
+}
+
+/* Christmas Eve is the big present, with the big bow */
+.eve-slot .door {
+  --bow-size: 110px;
+}
+
+/* Each paper is printed with a JR illustration */
+.paper-0 {
+  --paper: var(--coral);
+  --ribbon: var(--yellow);
+  --bow: url(img/bow-yellow.svg);
+  --print: url(img/print-whale.png);
+}
+.paper-1 {
+  --paper: var(--lilac);
+  --ribbon: var(--coral);
+  --bow: url(img/bow-coral.svg);
+  --print: url(img/print-astronaut.png);
+}
+.paper-2 {
+  --paper: var(--yellow);
+  --ribbon: var(--burgundy);
+  --bow: url(img/bow-burgundy.svg);
+  --print: url(img/print-astronaut.png);
+}
+.paper-3 {
+  --paper: var(--cream);
+  --ribbon: var(--coral);
+  --bow: url(img/bow-coral.svg);
+  --print: url(img/print-whale.png);
+}
+
+/* The door: part of the night sky, cut out with a perforated
+   line and hinged on its left edge */
+.door .face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: url(img/stars.png) 0 0 / 140px 140px, var(--navy);
+  outline: 2px dashed rgb(241 234 222 / 0.6);
+  outline-offset: -5px;
+  transform-origin: left center;
+  /* Closing: the stars come back halfway through the swing */
+  transition: transform 0.8s ease, background 0s linear 0.4s;
+}
+
+.door .face .tag,
+.door .face .today {
+  transition: opacity 0s linear 0.4s;
+}
+
+/* The number sits on a tag in the middle of the door */
+.door .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 52px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: 26px;
+  background: var(--cream);
+  border: 3px solid var(--burgundy);
+  box-shadow: 0 3px 4px rgb(0 0 0 / 0.25);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.door .today {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* A hint that the door can open */
+.doors .door:hover .face {
+  transform: rotateY(-10deg);
+}
+
+.doors .door:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 6px;
+}
+
+/* Locked: a padlock on the tag */
+.doors .door.locked .tag::before {
+  content: "\1F512";
+  font-size: 15px;
+}
+
+/* Opening: pull the door towards you, swing it open while it is
+   out, then push it back into the card */
+@keyframes pull-out {
+  0% { transform: none; }
+  30%, 70% {
+    transform: translateY(10px) scale(1.18);
+    box-shadow: 0 28px 32px -8px rgb(0 0 0 / 0.6),
+      inset 0 0 16px rgb(0 0 0 / 0.45);
+  }
+  100% { transform: none; }
+}
+
+.doors .door.opened {
+  z-index: 2;
+  animation: pull-out 1.7s ease both;
+}
+
+/* Halfway through the swing, the plain back of the card shows */
+.doors .door.opened .face {
+  transform: rotateY(-115deg);
+  background: var(--cream);
+  outline-color: transparent;
+  box-shadow: 8px 0 14px rgb(0 0 0 / 0.4);
+  transition: transform 0.7s ease 0.45s, background 0s linear 0.75s;
+}
+
+.doors .door.opened .face .tag,
+.doors .door.opened .face .today {
+  opacity: 0;
+  transition: opacity 0s linear 0.75s;
+}
+
+/* Footer: the conference on the left, the JR logo bottom right */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-top: 56px;
+}
+
+footer .whale {
+  flex: none;
+  width: 300px;
+  height: auto;
+  align-self: center;
+  /* The emblem's SVG carries wide empty margins; pull the text closer */
+  margin: 0 -48px 0 -56px;
+}
+
+footer .conference {
+  flex: 1;
+  max-width: 820px;
+}
+
+footer h2 {
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--lilac);
+  margin: 0 0 16px;
+}
+
+footer p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+
+footer p:last-of-type {
+  margin-bottom: 28px;
+}
+
+footer .button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--burgundy);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+footer .button:hover {
+  transform: translateY(-2px);
+}
+
+footer .jr-logo img {
+  display: block;
+  width: 160px;
+  height: auto;
+}
+
+footer a:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 6px;
+}
+
+@media (max-width: 640px) {
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  footer .jr-logo {
+    align-self: flex-end;
+  }
+  footer .whale {
+    width: 130px;
+    align-self: flex-start;
+  }
+}
+
+/* The tip appears on a card below the calendar */
+.tip-card {
+  position: sticky;
+  top: 24px;
+  background: var(--cream);
+  color: var(--burgundy);
+  border-radius: 12px;
+  padding: 24px 28px;
+}
+
+.tip-card h2 {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0 0 4px;
+}
+
+.tip-card h3 {
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.tip-card p {
+  margin: 0;
+}
+
+/* Where each tip comes from */
+.tip-card .source {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.tip-card .source h4 {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.tip-card .source a {
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tip-card .source-site {
+  display: block;
+  font-size: 14px;
+}
+
+/* Blog posts: a preview card with the post's image */
+.tip-card a.source-card {
+  display: block;
+  text-decoration: none;
+  background: var(--lilac);
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+
+.tip-card a.source-card:hover strong,
+.tip-card a.source-card:focus-visible strong {
+  text-decoration: underline;
+}
+
+.tip-card a.source-card:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.source-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.source-card .source-site,
+.source-card strong,
+.source-card .source-excerpt {
+  display: block;
+  padding: 0 14px;
+}
+
+.source-card strong {
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 2px 0 6px;
+}
+
+.source-card .source-excerpt {
+  font-weight: 400;
+  font-size: 15px;
+}
+
+/* Videos: a 16:9 player, then a link to YouTube */
+.source-video {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.source-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .tip-card {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .doors {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 96px;
+    gap: 10px;
+    padding: 12px;
+    border-width: 10px;
+  }
+  .wide-slot {
+    grid-column: span 1;
+  }
+  .doors .door {
+    --bow-size: 48px;
+  }
+  .eve-slot .door {
+    --bow-size: 80px;
+  }
+  h1 {
+    font-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doors .door.opened {
+    animation: none;
+  }
+  .door .face,
+  .doors .door.opened .face,
+  .doors .door.opened .face .tag,
+  .doors .door.opened .face .today {
+    transition: none;
+  }
+  .doors .door:hover .face {
+    transform: none;
+  }
+}
+
+/* Christmas Eve: a button to claim the present */
+.tip-card a.present-button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tip-card a.present-button:hover {
+  text-decoration: underline;
+}
+
+.tip-card a.present-button:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.tip-card .present-terms {
+  margin-top: 10px;
+  font-size: 15px;
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 50">
+  <!-- Tails -->
+  <path d="M37 26 L24 47 L29.5 45 L31 50 L41 28 Z" fill="#ea687e"/>
+  <path d="M43 26 L56 47 L50.5 45 L49 50 L39 28 Z" fill="#ea687e"/>
+  <path d="M37 26 L24 47 L29.5 45 L31 50 L41 28 Z" fill="#000" opacity=".18"/>
+  <!-- Loops -->
+  <path d="M40 24 C26 2 4 2 6 18 C8 30 26 30 40 24 Z" fill="#ea687e"/>
+  <path d="M40 24 C54 2 76 2 74 18 C72 30 54 30 40 24 Z" fill="#ea687e"/>
+  <!-- Inside of each loop, in shadow -->
+  <path d="M38 23 C28 10 14 9 13 17 C13 23 26 25 38 23 Z" fill="#000" opacity=".22"/>
+  <path d="M42 23 C52 10 66 9 67 17 C67 23 54 25 42 23 Z" fill="#000" opacity=".22"/>
+  <!-- Light catching the top of the loops -->
+  <path d="M10 13 C14 5 26 6 33 15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+  <path d="M47 15 C54 6 66 5 70 13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+  <!-- Knot -->
+  <rect x="33.5" y="16" width="13" height="15" rx="5" fill="#ea687e"/>
+  <rect x="33.5" y="16" width="13" height="15" rx="5" fill="#000" opacity=".12"/>
+  <path d="M36 19.5 C38 18 42 18 44 19.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+</svg>
