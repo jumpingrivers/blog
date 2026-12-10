@@ -1,3 +1,9 @@
+// Inside an iframe, such as the one in our blog post, hide the
+// footer: the page around the calendar already says it all
+if (window.self !== window.top) {
+  document.documentElement.classList.add("embedded");
+}
+
 // Mark a door as opened without redrawing it,
 // so keyboard focus stays where it is
 Shiny.addCustomMessageHandler("door-opened", function(day) {

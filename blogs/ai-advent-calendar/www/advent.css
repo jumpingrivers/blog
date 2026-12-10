@@ -337,6 +337,11 @@ footer a:focus-visible {
   }
 }
 
+/* advent.js adds .embedded inside an iframe */
+.embedded footer {
+  display: none;
+}
+
 /* The tip appears on a card below the calendar */
 .tip-card {
   position: sticky;
