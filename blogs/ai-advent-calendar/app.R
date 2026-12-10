@@ -113,24 +113,30 @@ ui <- function(request) fluidPage(
       )
     ),
     tags$footer(
-      img(class = "whale", src = "img/aip-whale.svg", alt = ""),
+      img(
+        class = "whale", src = "img/aip-whale.svg", alt = ""
+      ),
       div(
         class = "conference",
         h2("AI in Production 2027"),
         p(
-          "Join us in Newcastle upon Tyne for our annual conference on running AI",
-          "after it ships. Spend two days with data scientists, engineers and the",
-          "people who sign off AI projects, learning how teams test, monitor and",
-          "govern models in production."
+          "Join us in Newcastle upon Tyne for our annual",
+          "conference on running AI after it ships.",
+          "Spend two days with data scientists, engineers",
+          "and the people who sign off AI projects,",
+          "learning how teams test, monitor and govern",
+          "models in production."
         ),
         p(
-          "Workshops on Thursday 10 June and talks on Friday 11 June 2027,",
-          "at The Catalyst. Super early bird tickets and the call for talks are open now."
+          "Workshops on Thursday 10 June and talks on",
+          "Friday 11 June 2027, at The Catalyst. Super",
+          "early bird tickets and the call for talks are",
+          "open now."
         ),
 
         a(
           class = "button",
-          href = "https://ai-in-production.jumpingrivers.com/",
+          href = "https://aip.jmpr.io/",
           "Find out more and book"
         )
       ),
@@ -146,7 +152,7 @@ ui <- function(request) fluidPage(
 server <- function(input, output, session) {
   pick <- p("Pick a door to unwrap today's tip.")
   message <- reactiveVal(pick)
-  # Which doors this visitor has open, and whose tip is showing
+  # Doors this visitor has open, and whose tip is showing
   opened <- integer()
   showing <- NULL
 

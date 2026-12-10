@@ -880,13 +880,13 @@
   },
   "files": {
     "app.R": {
-      "checksum": "23490122d4ebd8a51e0b2f4d141a5c33"
+      "checksum": "ce22f9695389deb7fddaff1c435cc58f"
     },
     "tips.csv": {
       "checksum": "f42a4d115bd8be0b22a4fb3d300276bd"
     },
     "www/advent.css": {
-      "checksum": "af2af66fbc308ec1fc9b027992e483c7"
+      "checksum": "586e720fa3ab1da3eaa6ab3449b6b822"
     },
     "www/advent.js": {
       "checksum": "6ca94f83b88c18594659d3ba158a56fd"

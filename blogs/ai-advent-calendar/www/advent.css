@@ -76,7 +76,9 @@ h1 span {
   padding: 18px;
   border: 14px solid var(--cream);
   border-radius: 10px;
-  background: url(img/stars.png) 0 0 / 140px 140px, var(--navy);
+  background:
+    url(img/stars.png) 0 0 / 140px 140px,
+    var(--navy);
   box-shadow: 0 18px 30px rgb(0 0 0 / 0.35);
 }
 
@@ -163,7 +165,9 @@ h1 span {
   align-items: center;
   justify-content: center;
   border-radius: 4px;
-  background: url(img/stars.png) 0 0 / 140px 140px, var(--navy);
+  background:
+    url(img/stars.png) 0 0 / 140px 140px,
+    var(--navy);
   outline: 2px dashed rgb(241 234 222 / 0.6);
   outline-offset: -5px;
   transform-origin: left center;
