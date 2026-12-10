@@ -11,6 +11,8 @@ A Shiny advent calendar with a tip for taking AI apps from demo to production be
 | `www/img/` | Bows, wrapping paper prints, the star pattern and logos |
 | `manifest.json` | Lets Posit Connect Cloud deploy the app from this folder |
 
+Try it live on [Posit Connect Cloud](https://01a2606c-8ebc-c0fe-bde6-f5c961a57b44.share.connect.posit.cloud/).
+
 The app only needs {shiny}. To run it:
 
 ```r
